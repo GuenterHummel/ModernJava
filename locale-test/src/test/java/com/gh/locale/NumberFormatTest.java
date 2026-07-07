@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.text.NumberFormat;
 import java.util.Locale;
+import java.util.Locale.Builder;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -24,7 +25,7 @@ class NumberFormatTest {
 
     @Test
     void test() {
-        final Locale locale = new Locale("de", "AT");
+        final Locale locale = new Builder().setLanguage("de").setRegion("AT").build();
 
         // since https://www.unicode.org/cldr/charts/28/by_type/numbers.symbols.html#Symbols_ the grouping separator for
         // the austrian locale ("de-AT") is '\u00a0' (non-breaking space).

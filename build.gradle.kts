@@ -7,7 +7,7 @@ import java.util.Date
 import java.util.TimeZone
 
 // Root Project Properties
-val vendor : String by project
+val vendor = project.property("vendor")
 val group = "at.co.sbs.gh.learning"
 
 plugins {
