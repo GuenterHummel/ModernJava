@@ -23,7 +23,7 @@ plugins {
 
 fun buildTime() : String {
     val df = SimpleDateFormat("yyyy-MM-dd HH:mm")
-    df.setTimeZone(TimeZone.getTimeZone("UTC"))
+    df.timeZone = TimeZone.getTimeZone("UTC")
     return df.format(Date())
 }
 
@@ -32,11 +32,11 @@ val currentBuildJvm = Jvm.current()
 val java_runtime_version=JavaVersion.VERSION_25
 
 tasks.wrapper {
-    gradleVersion = gradle.gradleVersion
+    gradleVersion = providers.gradleProperty("gradleVersion").get()
 }
 
 allprojects {
-    // Gemeinsame Konfiguration für alle Projekte
+    // Gemeinsame Konfiguration fï¿½r alle Projekte
 }
 
 subprojects {
@@ -96,7 +96,7 @@ subprojects {
             "guidance:a:Recommended Reaction:")
 
         // Fail on Javadoc errors and warnings
-        setFailOnError(true)
+        isFailOnError = true
         options {
             this as StandardJavadocDocletOptions
             addBooleanOption("Werror", true)
@@ -105,7 +105,7 @@ subprojects {
 
             title="${project.name}, ${version} <br>API Specification"
             memberLevel = JavadocMemberLevel.PRIVATE
-            setAuthor(true)
+            isAuthor = true
             windowTitle = "${project.name}, ${version} - Java Documentation"
             header = "${project.name} ${version}"
             overview="src/main/java/overview.html"
@@ -130,8 +130,8 @@ subprojects {
 
     pmd {
         toolVersion = rootProject.libs.versions.pmd.get()
-        setConsoleOutput(true)
-        setIgnoreFailures(false)
+        isConsoleOutput = true
+        isIgnoreFailures = false
         ruleSets = listOf()
         ruleSetFiles = files("../util/pmd-ruleset.xml")
         reportsDir = file("build/reports/pmd/")

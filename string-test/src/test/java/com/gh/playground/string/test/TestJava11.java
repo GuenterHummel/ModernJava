@@ -18,11 +18,11 @@ class TestJava11 {
         assertThat(lines).containsExactly("Baeldung helps", "developers", "explore Java.");
     }
 
-    @Test // JUnit Jupiter markiert dies als ausführbaren Test
+    @Test // JUnit Jupiter markiert dies als ausfÃ¼hrbaren Test
     void meinErsterAssertJTest() {
         List<String> lines = List.of("Hallo Welt", "JUnit 5", "AssertJ");
 
-        // AssertJ übernimmt die Prüfung
+        // AssertJ Ã¼bernimmt die PrÃ¼fung
         assertThat(lines)
                 .hasSize(3)
                 .contains("JUnit 5")
