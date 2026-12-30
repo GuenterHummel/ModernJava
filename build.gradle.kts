@@ -75,7 +75,8 @@ subprojects {
 
     tasks.jar {
         manifest {
-            attributes(mapOf("Built-By" to System.getenv("USERNAME"),
+            attributes(mapOf(
+                "Built-By" to (System.getProperty("user.name") ?: System.getenv("USER") ?: "Unknown"),
                 "Built-With" to "Java $currentBuildJvm",
                 "Built-For" to "Java $java_runtime_version",
                 "Gradle-Version" to "${gradle.gradleVersion}",
@@ -119,7 +120,7 @@ subprojects {
 
         showProgress = false
         ignoreFailures = false
-        reportsDir = layout.buildDirectory.file("/reports/spotbugs").get().asFile
+        reportsDir = layout.buildDirectory.file("reports/spotbugs").get().asFile
         showStackTraces = false
         excludeFilter = file("../util/spotbugs-exclude.xml")
     }
@@ -146,11 +147,11 @@ subprojects {
 
 
         extensions.configure(JacocoTaskExtension::class) {
-            destinationFile = layout.buildDirectory.file("/reports/jacoco/test.exec").get().asFile
+            destinationFile = layout.buildDirectory.file("reports/jacoco/test.exec").get().asFile
 
             reports {
                 html.required = true
-                html.outputLocation = layout.buildDirectory.file("/reports/jacoco/html").get().asFile
+                html.outputLocation = layout.buildDirectory.file("reports/jacoco/html").get().asFile
             }
         }
     }
